@@ -38,7 +38,7 @@ Log in to the Azure Portal for your subscription, and go to the [App registratio
 
 * Leave the "Redirect URI" field blank for now.
 
-![](Images/register%20dashboard.png)
+![](images/register%20dashboard.png)
 
 2. Click **Register** to complete the registration.
 
