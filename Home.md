@@ -162,7 +162,7 @@ iv. Click again on **Add a platform** and then on **Single-page application**:
 
 ![](Images/add%20singlepage%20app.png)
 
-v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`
+v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`, where %appDomain% is the URL for the Kudos Dashboard App Service and the %appClientId% the clientid of the Kudos Dashboard application
 
 ![](Images/configure%20single%20app.png)
 
@@ -402,7 +402,7 @@ Follows my sample:
 ![](Images/notificationTemplateFolder.png)
 
 
-2. Change the `<<botId>>` placeholder to be the client secret of the Kudos Notification bot app created on the step 1, e.g. "`74232144-cede-4a57-a813-b07a6553ab66`".
+2. Change the `<<botId>>` placeholder to be the client id of the Kudos Notification bot app created on the step 1, e.g. "`74232144-cede-4a57-a813-b07a6553ab66`".
 
 3. Add the validDomains setting to be the `%appDomain%` value of your bot web application, e.g. "`https://kudosnotification.azurewebsites.net`".
 
