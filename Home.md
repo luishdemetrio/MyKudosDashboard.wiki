@@ -44,15 +44,15 @@ Log in to the Azure Portal for your subscription, and go to the [App registratio
 
 3. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to Multiple organizations.
 
-![](Images/app%20client%20id.png)
+![](images/app%20client%20id.png)
 
 4. On the side rail in the Manage section, navigate to the **"Certificates & secrets"** section. In the Client secrets section, click on **"+ New client secret"**. Add a description for the secret, and choose when the secret will expire. Click **"Add"**.
 
-![](Images/add%20a%20client%20secret.png)
+![](images/add%20a%20client%20secret.png)
 
 5. Once the client secret is created, copy its Value; we will need it later.
 
-![](Images/secret%20value.png)
+![](images/secret%20value.png)
 
 ### Kudos Notification Bot
 
@@ -123,19 +123,19 @@ We recommend that you copy the values, we will need them later.
 
 8. Click on **Review + create** button to start the validation process.
 
-![](Images/review%20create.png)
+![](images/review%20create.png)
 
 9. Make sure that the validation passed. Click on Create to agree with the Azure terms and conditions and to start the deployment.
 
-![](Images/create%20deployment.png)
+![](images/create%20deployment.png)
 
 10. Wait for the deployment to finish.
 
-![](Images/deployment%20in%20progress.png)
+![](images/deployment%20in%20progress.png)
 
 You can also check the progress of the deployment from the "Notifications" pane of the Azure Portal. It may take **up to half hour** for the deployment to finish.
 
-![](Images/deployment%20completed.png)
+![](images/deployment%20completed.png)
 
 11. Make sure that the deployment is successfully completed, and click on **Go to resource group**.
 
@@ -150,27 +150,27 @@ You can also check the progress of the deployment from the "Notifications" pane 
 
 i. Click on **Add a platform** and then on **Web**:
 
-![](Images/add%20platform%20for%20redirect%20web.png)
+![](images/add%20platform%20for%20redirect%20web.png)
 
 ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html`.
 
 iii. Click **Configure** to commit your changes.
 
-![](Images/configure%20auth.png)
+![](images/configure%20auth.png)
     
 iv. Click again on **Add a platform** and then on **Single-page application**:
 
-![](Images/add%20singlepage%20app.png)
+![](images/add%20singlepage%20app.png)
 
 v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`, where %appDomain% is the URL for the Kudos Dashboard App Service and the %appClientId% the clientid of the Kudos Dashboard application
 
-![](Images/configure%20single%20app.png)
+![](images/configure%20single%20app.png)
 
 vi. Click **Configure** to commit your changes.
 
 vii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://kudosdashboard.azurewebsites.net/blank-auth-end.html`.
     
-![](Images/save%20auth.png)
+![](images/save%20auth.png)
     
 viii. Click **Save** to commit your changes.
     
@@ -178,11 +178,11 @@ viii. Click **Save** to commit your changes.
     
 i. Click on the Set link next to Application ID URI:
         
-![](Images/expose%20api%20set.png)
+![](images/expose%20api%20set.png)
         
 ii. Change the value to **api://%appDomain%/appclientid** e.g. **api://kudosdashboard.azurewebsites.net/d33c9dfd-a027-4914-8879-3a8d8cb902c6**.
       
-  ![](Images/expose%20api%20set%20save.png)
+  ![](images/expose%20api%20set%20save.png)
         
 iii. Click **Save** to commit your changes.
     
@@ -197,7 +197,7 @@ iv. Click on Add a scope, under Scopes defined by this API. In the flyout that a
 
 v. Click **Add scope** to commit your changes.
         
-![](Images/add%20scope.png)
+![](images/add%20scope.png)
         
 vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values:
 
@@ -210,7 +210,7 @@ vi. Click **Add a client application**, under **Authorized client applications**
 
 * Click **Add application** to commit your changes.
 
- ![](Images/expose%20api%20add%20clientid.png)
+ ![](images/expose%20api%20add%20clientid.png)
  
  
 ### Kudos Graph
@@ -221,29 +221,29 @@ vi. Click **Add a client application**, under **Authorized client applications**
 
 i. Click on **Add a platform** and then on **Web**:
 
-![](Images/add%20web%20plat%20graph.png)
+![](images/add%20web%20plat%20graph.png)
 
 ii. Add the URL of the **Kudos Notification** App Service  to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://kudosnotification.azurewebsites.net/auth-end.html`.
 
 iii. Click **Configure** to commit your changes.
 
-![](Images/configure%20auth%20agent.png)
+![](images/configure%20auth%20agent.png)
     
 3. Back under Manage, click on **Expose an API**.
     
 i. Click on the Set link next to Application ID URI:
         
-![](Images/expose%20api%20set%20m365%202.png)
+![](images/expose%20api%20set%20m365%202.png)
         
 ii. Change the value to **api://botid-%botid%**, where botid is the clientid of the Kudos Notification app, e.g. **api://botid-7e177259-eb93-4908-8bd0-fd386dfd3eb3**.
 
-  ![](Images/expose%20api%20set%20save%20m365.png)
+  ![](images/expose%20api%20set%20save%20m365.png)
 
 iii. Click Save to commit your changes.
 
 You can find the bot id on:
 
-![](Images/botid%20agent.png)
+![](images/botid%20agent.png)
 
 iv. Click on Add a scope, under Scopes defined by this API. In the flyout that appears, enter the following values:
     
@@ -256,7 +256,7 @@ iv. Click on Add a scope, under Scopes defined by this API. In the flyout that a
 
 v. Click **Add scope** to commit your changes.
         
-![](Images/add%20scope%20graph.png)
+![](images/add%20scope%20graph.png)
         
 vi. Click **Add a client application**, under **Authorized client applications**. In the flyout that appears, enter the following values (please use the same values as below):
 
@@ -264,20 +264,20 @@ vi. Click **Add a client application**, under **Authorized client applications**
 * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
 * Click **Add application** to commit your changes.
 
-![](Images/expose%20api%20add%20clientid%20%01%20m365.png)
+![](images/expose%20api%20add%20clientid%20%01%20m365.png)
 
 * **Client ID**: `1fec8e78-bce4-4aaf-ab1b-5451cc387264` (Teams mobile/desktop application)
 * **Authorized scopes**: Select the scope that ends with `access_as_user`. (There should only be 1 scope in this list.)
 * Click **Add application** to commit your changes.
 
-![](Images/expose%20api%20add%20clientid%2002%20m365.png)
+![](images/expose%20api%20add%20clientid%2002%20m365.png)
  
  vii. Select **Token configuration** blade from the left hand side.
  
  viii. Click on **Add option claim**, select the token type **Access**, select the **idtyp** claim and click on Add.
  
  
- ![](Images/optional%20claim.png)
+ ![](images/optional%20claim.png)
  
  
  The additional claim idtyp to let the application needs to distinguish between app-only access tokens and access tokens for users.
@@ -294,7 +294,7 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
 
 3. Under "Commonly used Microsoft APIs", select **Microsoft Graph**:
 
-![](Images/add%20api%20permissions.png)
+![](images/add%20api%20permissions.png)
     
 * Select **Application permissions** and check the following permissions:
 
@@ -303,7 +303,7 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
     
 * Click on **Add Permissions** to commit your changes.
     
-    ![](Images/delegated%20permissions.png)    
+    ![](images/delegated%20permissions.png)    
 
 
 ## 5. Create the Teams app packages
@@ -316,7 +316,7 @@ Make sure you have cloned the app repository locally.
 
 1. Copy the `MyKudosDashboard\Templates\Dashboard\` folder to another folder.
 
-![](Images/manifest%20folder.png)
+![](images/manifest%20folder.png)
 
 2. Open the manifest.json file and change the `<<kudosDashboardAppDomain>>` placeholder to be the `%appDomain%` of the kudos dashboard app service value e.g. "`kudosdashboard.azurewebsites.net`".
 
@@ -393,13 +393,13 @@ Follows my sample:
     * Name this package `kudosdashboard.zip`, so you know that this is the app for the Kudos Dashboard tab.
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
     
-![](Images/zipfile.png)
+![](images/zipfile.png)
 
 ### Create the Kudos Notification package
 
 1. Copy the `MyKudosDashboard\Templates\notification\` folder to another folder.
 
-![](Images/notificationTemplateFolder.png)
+![](images/notificationTemplateFolder.png)
 
 
 2. Change the `<<botId>>` placeholder to be the client id of the Kudos Notification bot app created on the step 1, e.g. "`74232144-cede-4a57-a813-b07a6553ab66`".
@@ -473,21 +473,21 @@ Follows my sample:
     
 1. Open Microsoft Teams, click on Apps, manage your Apps and Upload an App.
 
-![](Images/add%20custom%20app.png)
+![](images/add%20custom%20app.png)
 
 For more information, please check this post [https://learn.microsoft.com/en-us/microsoftteams/upload-custom-apps](https://learn.microsoft.com/microsoftteams/upload-custom-apps)
 
 2. Click on the **Upload a custom app** item from the flyout that will appear:
 
-![](Images/upload%20a%20custom%20app.png)
+![](images/upload%20a%20custom%20app.png)
 
 3. Select the ZIP package that you have created in the previous step:
 
-![](Images/add%20zip%20package.png)
+![](images/add%20zip%20package.png)
 
 4. Click on Add:
 
-![](Images/add%20app%20to%20teams.png)
+![](images/add%20app%20to%20teams.png)
     
 
 
