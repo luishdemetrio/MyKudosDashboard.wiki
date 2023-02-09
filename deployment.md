@@ -19,15 +19,14 @@ To begin, you will need:
     * Cosmos DB account
     * Bot Service
     * Managed Identity
-
-
+    
 # Deployment Steps
 
 ## 1. Register Azure AD application
 
-Register three Azure AD application in your tenant's directory: one for the Kudos Dashboard, one for the Kudos Notification bot app and another for the Microsoft Graph permissions.
+Register three Azure AD application in your tenant's directory: one for the **Kudos Dashboard**, one for the **Kudos Notification** bot app and another for the **Microsoft Graph** permissions.
 
-Log in to the Azure Portal for your subscription, and go to the App registrations blade.
+Log in to the Azure Portal for your subscription, and go to the [App registrations blade](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
 
 ### Kudos Dashboard Tab
 
@@ -234,9 +233,9 @@ iii. Click **Configure** to commit your changes.
     
 i. Click on the Set link next to Application ID URI:
         
-![](Images/expose%20api%20set%20m365.png)
+![](Images/expose%20api%20set%20m365%202.png)
         
-ii. Change the value to **api://botid-%botid%**, where botid is the clientid of the Kudos Notification app, e.g. **api://botid-74232144-cede-4a57-a813-b07a6553ab66**.
+ii. Change the value to **api://botid-%botid%**, where botid is the clientid of the Kudos Notification app, e.g. **api://botid-7e177259-eb93-4908-8bd0-fd386dfd3eb3**.
 
   ![](Images/expose%20api%20set%20save%20m365.png)
 
@@ -297,7 +296,7 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
 
 ![](Images/add%20api%20permissions.png)
     
-* Select **Delegated permissions** and check the following permissions:
+* Select **Application permissions** and check the following permissions:
 
    - **User.Read.All**
    - **User.ReadBasic.All**
