@@ -91,7 +91,7 @@ We recommend that you copy the values, we will need them later.
 
 1. Click on the **Deploy to Azure** button below.
    
-   [![Deploy to Azure](Images/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fluishdemetrio%2FMyKudosDashboard%2Fmaster%2Farmdeploy.json)
+   [![Deploy to Azure](images/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fluishdemetrio%2FMyKudosDashboard%2Fmaster%2Farmdeploy.json)
 
 2. When prompted, log in to your Azure subscription.
 
