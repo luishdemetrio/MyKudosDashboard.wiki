@@ -5,8 +5,9 @@
         - [Deploy to Azure subscription](#2-deploy-to-your-azure-subscription)
         - [Set-up Authentication](#3-set-up-authentication)
         - [Add Permissions to your app](#4-add-permissions-to-your-app)
-        - [Create the Teams app packages](#5-create-the-teams-app-packages)
-        - [Install the apps in Microsoft Teams](#6-install-the-apps-in-microsoft-teams)
+        - [Secure the APIs](#5-secure-the-apis)
+        - [Create the Teams app packages](#6-create-the-teams-app-packages)
+        - [Install the apps in Microsoft Teams](#7-install-the-apps-in-microsoft-teams)
 - - -
 
 # Prerequisites
@@ -34,7 +35,7 @@ Log in to the Azure Portal for your subscription, and go to the [App registratio
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend **"Kudos Dashboard"**.
 
-* **Supported account types:** Select "Accounts in any organizational directory (Any Azure AD directory - Multitenant)" (refer image below).
+* **Supported account types:** Select "Accounts in this organizational directory (Default directory only - Single tenant)" (refer image below).
 
 * Leave the "Redirect URI" field blank for now.
 
@@ -60,7 +61,7 @@ Log in to the Azure Portal for your subscription, and go to the [App registratio
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Kudos Notification".
 
-* **Supported account types:** Select "Accounts in any organizational directory".
+* **Supported account types:** Select "Accounts in this organizational directory only".
 
 * Leave the "Redirect URI" field blank for now.
 
@@ -72,7 +73,7 @@ This application registration is used by the Microsoft Graph service to get user
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Kudos Graph".
 
-* **Supported account types:** Select "Accounts in any organizational directory".
+* **Supported account types:** Select "Accounts in this organizational directory only".
 
 * Leave the "Redirect URI" field blank for now.
 
@@ -140,7 +141,7 @@ You can also check the progress of the deployment from the "Notifications" pane 
 11. Make sure that the deployment is successfully completed, and click on **Go to resource group**.
 
 
-## 3. Set-up Authentication
+## 3. Set up Authentication
 
 ### Kudos Dashboard Tab
 
@@ -157,6 +158,13 @@ ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.ht
 iii. Click **Configure** to commit your changes.
 
 ![](images/configure%20auth.png)
+
+iv. Click on the **Add URI** link, for the Redirect URIs session, and add the following ones (replace the name kudos by your chosen domain :
+
+    * https://kudosdashboard.azurewebsites.net/.auth/login/aad/callback
+    * https://kudosgateway.azurewebsites.net/.auth/login/aad/callback
+    
+![](images/web%20redirect%20uris.png)    
     
 iv. Click again on **Add a platform** and then on **Single-page application**:
 
@@ -306,7 +314,47 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
     ![](images/delegated%20permissions.png)    
 
 
-## 5. Create the Teams app packages
+## 5. Secure the APIs
+Navigate to the Kudos resource group that you have deployed the resources.
+
+### Gateway
+
+1. Find the App Service that ends with the gateway sufix and click on it.
+
+2. Click on the Authentication item, from the settings session, and click on Add identity provider:
+
+![](images/add%20identity%20provider.png)    
+
+3. Select Microsoft as identity provider.
+
+4. Select the second item, Pick an existing app registration in this directory.
+
+5. Select the App registration (the first one that you created) for the Kudos Dashboard.
+
+6. Click on save.
+
+![](images/add%20identity%20provider2.png)    
+
+### Recognition
+
+1. Find the App Service that ends with the recognition sufix and click on it.
+
+2. Repeat the steps from 2-6 from the previous Gateway session.
+
+
+### Kudos
+
+1. Find the App Service that ends with the kudos sufix and click on it.
+
+2. Repeat the steps from 2-6 from the previous Gateway session.
+
+### Graph
+
+1. Find the App Service that ends with the graph sufix and click on it.
+
+2. Repeat the steps from 2-6 from the previous Gateway session.
+
+## 6. Create the Teams app packages
 
 Kudos app comes with 2 applications – **Kudos Dashboard** Tab app and **Kudos Notification** bot app. The Tab application is intended for employees to send and visualize kudos and the Agent notification application is intended for employees who want to receive kudos messages notifications.
 
@@ -467,7 +515,7 @@ Follows my sample:
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
     
 
-## 6. Install the apps in Microsoft Teams
+## 7. Install the apps in Microsoft Teams
     
 ### Install the Kudos Dashboard Tab app
     
