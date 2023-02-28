@@ -20,6 +20,8 @@ To begin, you will need:
     * Cosmos DB account
     * Bot Service
     * Managed Identity
+    * Azure Function App
+    * Service Bus Namespace
     
 # Deployment Steps
 
@@ -349,6 +351,12 @@ Navigate to the Kudos resource group that you have deployed the resources.
 2. Repeat the steps from 2-6 from the previous Gateway session.
 
 ### Graph
+
+1. Find the App Service that ends with the graph sufix and click on it.
+
+2. Repeat the steps from 2-6 from the previous Gateway session.
+
+### Gamification
 
 1. Find the App Service that ends with the graph sufix and click on it.
 
