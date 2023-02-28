@@ -362,6 +362,12 @@ Navigate to the Kudos resource group that you have deployed the resources.
 
 2. Repeat the steps from 2-6 from the previous Gateway session.
 
+### Notification
+
+1. Find the App Service that ends with the graph sufix and click on it.
+
+2. Repeat the steps from 2-6 from the previous Gateway session.
+
 ## 6. Create the Teams app packages
 
 Kudos app comes with 2 applications – **Kudos Dashboard** Tab app and **Kudos Notification** bot app. The Tab application is intended for employees to send and visualize kudos and the Agent notification application is intended for employees who want to receive kudos messages notifications.
