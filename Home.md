@@ -5,9 +5,10 @@
         - [Deploy to Azure subscription](#2-deploy-to-your-azure-subscription)
         - [Set-up Authentication](#3-set-up-authentication)
         - [Add Permissions to your app](#4-add-permissions-to-your-app)
-        - [Secure the APIs](#5-secure-the-apis)
-        - [Create the Teams app packages](#6-create-the-teams-app-packages)
-        - [Install the apps in Microsoft Teams](#7-install-the-apps-in-microsoft-teams)
+        - [Seed the Recognition Table](#5-seed-the-recognition-table)
+        - [Secure the APIs](#6-secure-the-apis)
+        - [Create the Teams app packages](#7-create-the-teams-app-packages)
+        - [Install the apps in Microsoft Teams](#8-install-the-apps-in-microsoft-teams)
 - - -
 
 # Prerequisites
@@ -324,8 +325,18 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
     
     ![](images/delegated%20permissions.png)    
 
+## 5. Seed the Recognition Table
+In the upcoming session, we will be securing the application APIs to ensure that only the Kudos application has access to them.
 
-## 5. Secure the APIs
+Therefore, this is an excellent opportunity to seed the database with items for the Recognition table by making a POST call. To do this, open a prompt of your choice and execute the following command, replacing the domain with the base domain of your application, i.e.,'https://%APPDOMAIN%recognition.azurewebsites.net/recognition/':
+
+```powershell
+curl  -Method POST -Uri 'https://superkudosrecognition.azurewebsites.net/recognition/'
+```
+
+![](images/curl.png)    
+
+## 6. Secure the APIs
 Navigate to the Kudos resource group that you have deployed the resources.
 
 ### Gateway
@@ -377,7 +388,7 @@ Navigate to the Kudos resource group that you have deployed the resources.
 
 2. Repeat the steps from 2-6 from the previous Gateway session.
 
-## 6. Create the Teams app packages
+## 7. Create the Teams app packages
 
 Kudos app comes with 2 applications – **Kudos Dashboard** Tab app and **Kudos Notification** bot app. The Tab application is intended for employees to send and visualize kudos and the Agent notification application is intended for employees who want to receive kudos messages notifications.
 
@@ -538,7 +549,7 @@ Follows my sample:
     * Make sure that the 3 files are the _top level_ of the ZIP package, with no nested folders. 
     
 
-## 7. Install the apps in Microsoft Teams
+## 8. Install the apps in Microsoft Teams
     
 ### Install the Kudos Dashboard Tab app
     
