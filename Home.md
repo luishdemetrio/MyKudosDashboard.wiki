@@ -309,7 +309,16 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
 * Select **Application permissions** and check the following permissions:
 
    - **User.Read.All**
+   
+* Select **Delegated permissions** and check the following permissions:
+
+   - **User.Read.All**
+   
    - **User.ReadBasic.All**
+   
+   - **Directory.Read.All**
+    
+    ![](Images/graph_api_permissions.png)
     
 * Click on **Add Permissions** to commit your changes.
     
