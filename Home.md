@@ -318,7 +318,7 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
    
    - **Directory.Read.All**
     
-    ![](Images/graph_api_permissions.png)
+    ![](images/graph_api_permissions.png)
     
 * Click on **Add Permissions** to commit your changes.
     
