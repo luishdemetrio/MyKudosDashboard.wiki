@@ -246,7 +246,9 @@ i. Click on the Set link next to Application ID URI:
         
 ![](images/expose%20api%20set%20m365%202.png)
         
-ii. Change the value to **api://botid-%botid%**, where botid is the clientid of the Kudos Notification app, e.g. **api://botid-7e177259-eb93-4908-8bd0-fd386dfd3eb3**.
+ii. Change the value to **api://botid-%botid%**, replacing the placeholder '%botid%' with the client ID of the **Kudos Notification** app, and use the resulting string 'api://botid-%botid%':
+
+ **api://botid-7e177259-eb93-4908-8bd0-fd386dfd3eb3**.
 
   ![](images/expose%20api%20set%20save%20m365.png)
 
@@ -310,20 +312,13 @@ Continuing from the Kudos Dashboard app registration page where we ended Step 4.
 * Select **Application permissions** and check the following permissions:
 
    - **User.Read.All**
-   
-* Select **Delegated permissions** and check the following permissions:
-
-   - **User.Read.All**
-   
-   - **User.ReadBasic.All**
-   
    - **Directory.Read.All**
     
     ![](images/graph_api_permissions.png)
     
 * Click on **Add Permissions** to commit your changes.
     
-    ![](images/delegated%20permissions.png)    
+    
 
 ## 5. Seed the Recognition Table
 In the upcoming session, we will be securing the application APIs to ensure that only the Kudos application has access to them.
