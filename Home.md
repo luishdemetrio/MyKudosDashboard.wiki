@@ -28,39 +28,45 @@ To begin, you will need:
 
 ## 1. Register Azure AD application
 
-Register three Azure AD application in your tenant's directory: one for the **Kudos Dashboard**, one for the **Kudos Notification** bot app and another for the **Microsoft Graph** permissions.
+Register three Azure AD applications in your tenant's directory:
 
-Log in to the Azure Portal for your subscription, and go to the [App registrations blade](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
+* One for the *Dashboard*.
+* One for the *Notification* bot app.
+* Another one for the *Graph* permissions.
+
+Make sure to follow the necessary steps to register each application properly.
+
+To get started, log in to the Azure Portal using your subscription credentials. Once you're in, navigate to the "App registrations" blade by clicking on the [App registrations blade](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
 
 ### Kudos Dashboard Tab
 
-1. Click **New registration** to create an Azure AD application.
+1.  Click on the *New registration* button, which can be found in the top toolbar of the *App registrations* blade.
 
-* **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend **"Kudos Dashboard"**.
+* **Name:** If you are using the default deployment template, we recommend naming your Teams App *Kudos Dashboard*. However, if you have customized your deployment, you may choose a different name that aligns with your organization's naming conventions..
 
-* **Supported account types:** Select "Accounts in this organizational directory (Default directory only - Single tenant)" (refer image below).
+* **Supported account types:** Under *Supported account types*, select **Accounts in this organizational directory (Default directory only - Single tenant)** as shown in the image below. This option allows only users in your organization's default directory to access the app.
 
 * Leave the "Redirect URI" field blank for now.
 
 ![](images/register%20dashboard.png)
 
-2. Click **Register** to complete the registration.
+2. Click on the **Register** button to complete the registration process. 
 
-3. When the app is registered, you'll be taken to the app's "Overview" page. Copy the **Application (client) ID**; we will need it later. Verify that the "Supported account types" is set to Multiple organizations.
+3. After you have successfully registered the app, you will be redirected to the app's *Overview* page. Here, please copy the **Application (client) ID**, as it will be required for later steps in the process. Additionally, please verify that the 'Supported account types' is set to 'Single organization' to ensure that the app can only be accessed by users in your organization's default directory only.
 
 ![](images/app%20client%20id.png)
 
-4. On the side rail in the Manage section, navigate to the **"Certificates & secrets"** section. In the Client secrets section, click on **"+ New client secret"**. Add a description for the secret, and choose when the secret will expire. Click **"Add"**.
+4. From the *Overview* page of the registered app, go to the side rail in the *Manage* section and select the **Certificates & secrets** section. Here, under *Client secrets*', click on **+ New client secret** to create a new secret for your app. Enter a description for the secret, and choose an expiration date based on your organization's security policies. Once you have filled out the necessary fields, click on **Add** to generate the new client secret. Client secrets are used to authenticate the app when making API calls to Azure services and should be treated as sensitive information.
 
 ![](images/add%20a%20client%20secret.png)
 
-5. Once the client secret is created, copy its Value; we will need it later.
+5. After creating the client secret, you will be redirected to the *Certificates & secrets* section where you should see the new secret listed under *Client secrets*. Here, **copy the value of the client secret** as it will be required for later steps in the process. The client secret is a confidential string that is used to authenticate the app when making API calls to Azure services. It should be kept secure and not shared with unauthorized individuals.
 
 ![](images/secret%20value.png)
 
 ### Kudos Notification Bot
 
-6. Go back to **"App registrations"**, then repeat steps **2-5** to create another Azure AD application for the notification bot.
+6. To create the notification bot for your Teams app, you will need to create another Azure AD application in the **App registrations**' section of the Azure portal. To do this, follow the same steps as before (steps 2-5), ensuring that you provide a unique name for the app, select the appropriate supported account types, and create a client secret for authentication. 
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Kudos Notification".
 
