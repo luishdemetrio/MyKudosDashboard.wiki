@@ -70,7 +70,7 @@ To get started, log in to the Azure Portal using your subscription credentials. 
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Kudos Notification".
 
-* **Supported account types:** Select "Accounts in this organizational directory only".
+* **Supported account types:** Select **"Accounts in any organizational directory (Any Azure AD directory - Multitenant)"**.
 
 * Leave the "Redirect URI" field blank for now.
 
@@ -158,6 +158,8 @@ You can also check the progress of the deployment from the "Notifications" pane 
 
 2. Under **Manage**, click on **Authentication** to bring up authentication settings.
 
+#### Add Web Platform
+
 i. Click on **Add a platform** and then on **Web**:
 
 ![](images/add%20platform%20for%20redirect%20web.png)
@@ -174,22 +176,24 @@ iv. Click on the **Add URI** link, for the Redirect URIs session, and add the fo
     * https://kudosgateway.azurewebsites.net/.auth/login/aad/callback
     
 ![](images/web%20redirect%20uris.png)    
-    
-iv. Click again on **Add a platform** and then on **Single-page application**:
+
+#### Add Single-page application Platform    
+
+v. Click again on **Add a platform** and then on **Single-page application**:
 
 ![](images/add%20singlepage%20app.png)
 
-v. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`, where %appDomain% is the URL for the Kudos Dashboard App Service and the %appClientId% the clientid of the Kudos Dashboard application
+vi. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`, where %appDomain% is the URL for the Kudos Dashboard App Service and the %appClientId% the clientid of the Kudos Dashboard application
 
 ![](images/configure%20single%20app.png)
 
-vi. Click **Configure** to commit your changes.
+vii. Click **Configure** to commit your changes.
 
-vii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://kudosdashboard.azurewebsites.net/blank-auth-end.html`.
+viii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://kudosdashboard.azurewebsites.net/blank-auth-end.html`.
     
 ![](images/save%20auth.png)
     
-viii. Click **Save** to commit your changes.
+ix. Click **Save** to commit your changes.
     
 3. Back under Manage, click on **Expose an API**.
     
