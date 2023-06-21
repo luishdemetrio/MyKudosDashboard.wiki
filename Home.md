@@ -174,6 +174,9 @@ iv. Click on the **Add URI** link, for the Redirect URIs session, and add the fo
 
     * https://kudosdashboard.azurewebsites.net/.auth/login/aad/callback
     * https://kudosgateway.azurewebsites.net/.auth/login/aad/callback
+    * https://login.microsoftonline.com/TENANTID/adminconsent?client_id=CLIENTID_KUDOSBOT
+    
+    
     
 ![](images/web%20redirect%20uris.png)    
 
@@ -186,6 +189,10 @@ v. Click again on **Add a platform** and then on **Single-page application**:
 vi. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`, where %appDomain% is the URL for the Kudos Dashboard App Service and the %appClientId% the clientid of the Kudos Dashboard application
 
 ![](images/configure%20single%20app.png)
+
+Click on Add URI for the Single-page aplication and add:
+
+https://rangerkudosgateway.azurewebsites.net/auth-end.html?clientId=CLIENTID_KUDOSDASHBOARD
 
 vii. Click **Configure** to commit your changes.
 
@@ -336,7 +343,7 @@ In the upcoming session, we will be securing the application APIs to ensure that
 Therefore, this is an excellent opportunity to seed the database with items for the Recognition table by making a POST call. To do this, open a prompt of your choice and execute the following command, replacing the domain with the base domain of your application, i.e.,'https://%APPDOMAIN%recognition.azurewebsites.net/recognition/':
 
 ```powershell
-curl  -Method POST -Uri 'https://superkudosrecognition.azurewebsites.net/recognition/'
+curl  -Method POST -Uri 'https://superkudoskudos.azurewebsites.net/recognition/'
 ```
 
 ![](images/curl.png)    
@@ -362,11 +369,6 @@ Navigate to the Kudos resource group that you have deployed the resources.
 
 ![](images/add%20identity%20provider2.png)    
 
-### Recognition
-
-1. Find the App Service that ends with the recognition sufix and click on it.
-
-2. Repeat the steps from 2-6 from the previous Gateway session.
 
 
 ### Kudos
