@@ -1,4 +1,4 @@
-- Kudos Deployment Guide
+- Super Kudos Deployment Guide
     - [Prerequisites](#prerequisites) 
     - [Steps](#Deployment-Steps)
         - [Register Azure AD application](#1-register-azure-ad-application)
@@ -18,27 +18,25 @@ To begin, you will need:
 * An Azure subscription where you can create the following kinds of resources:  
     * App Service
     * App Service Plan
-    * Cosmos DB account
-    * Bot Service
+    * SQL database 
     * Managed Identity
-    * Azure Function App
-    * Service Bus Namespace
+    * Event Hubs Namespace
+    * Storage Account
     
 # Deployment Steps
 
 ## 1. Register Azure AD application
 
-Register three Azure AD applications in your tenant's directory:
+Register two Azure AD applications in your tenant's directory:
 
 * One for the *Dashboard*.
-* One for the *Notification* bot app.
-* Another one for the *Graph* permissions.
+* Another for the *Graph* permissions.
 
 Make sure to follow the necessary steps to register each application properly.
 
 To get started, log in to the Azure Portal using your subscription credentials. Once you're in, navigate to the "App registrations" blade by clicking on the [App registrations blade](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade).
 
-### Kudos Dashboard Tab
+### Kudos Dashboard Teams Custom Tab
 
 1.  Click on the *New registration* button, which can be found in the top toolbar of the *App registrations* blade.
 
@@ -64,21 +62,11 @@ To get started, log in to the Azure Portal using your subscription credentials. 
 
 ![](images/secret%20value.png)
 
-### Kudos Notification Bot
-
-6. To create the notification bot for your Teams app, you will need to create another Azure AD application in the **App registrations**' section of the Azure portal. To do this, follow the same steps as before (steps 2-5), ensuring that you provide a unique name for the app, select the appropriate supported account types, and create a client secret for authentication. 
-
-* **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Kudos Notification".
-
-* **Supported account types:** Select **"Accounts in any organizational directory (Any Azure AD directory - Multitenant)"**.
-
-* Leave the "Redirect URI" field blank for now.
-
 
 ### Kudos Graph M365
 This application registration is used by the Microsoft Graph service to get user information, like name and photo.
 
-7. Go back to **"App registrations"**, then repeat steps **1-5** to create another Azure AD application for the notification bot.
+6. Go back to **"App registrations"**, then repeat steps **1-5** to create another Azure AD application for the notification bot.
 
 * **Name:** Name of your Teams App - if you are following the template for a default deployment, we recommend "Kudos Graph".
 
@@ -152,7 +140,7 @@ You can also check the progress of the deployment from the "Notifications" pane 
 
 ## 3. Set up Authentication
 
-### Kudos Dashboard Tab
+### Kudos Dashboard Teams Custom Tab
 
 1. Go to **App Registrations** page [here](https://portal.azure.com/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/RegisteredApps) and open the **kudos Dashboard**  app you created (in Step 1) from the application list.
 
@@ -190,7 +178,7 @@ vi. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.ht
 
 ![](images/configure%20single%20app.png)
 
-Click on Add URI for the Single-page aplication and add:
+Click on Add URI for the Single-page application and add:
 
 https://rangerkudosgateway.azurewebsites.net/auth-end.html?clientId=CLIENTID_KUDOSDASHBOARD
 
