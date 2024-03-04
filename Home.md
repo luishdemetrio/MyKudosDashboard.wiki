@@ -63,7 +63,7 @@ To get started, log in to the Azure Portal using your subscription credentials. 
 ![](images/secret%20value.png)
 
 
-### Kudos Graph M365
+### Super Kudos M365 Graph
 This application registration is used by the Microsoft Graph service to get user information, like name and photo.
 
 6. Go back to **"App registrations"**, then repeat steps **1-5** to create another Azure AD application for the notification bot.
@@ -148,41 +148,12 @@ i. Click on **Add a platform** and then on **Web**:
 
 ![](images/add%20platform%20for%20redirect%20web.png)
 
-ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html`.
+ii. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html` for the URL e.g. `https://superkudosdashboard.azurewebsites.net/auth-end.html`.
 
 iii. Click **Configure** to commit your changes.
 
-![](images/configure%20auth.png)
 
-iv. Click on the **Add URI** link, for the Redirect URIs session, and add the following ones (replace the name kudos by your chosen domain :
-
-    * https://kudosdashboard.azurewebsites.net/.auth/login/aad/callback
-    * https://kudosgateway.azurewebsites.net/.auth/login/aad/callback
-    
-    
-![](images/web%20redirect%20uris.png)    
-
-#### Add Single-page application Platform    
-
-v. Click again on **Add a platform** and then on **Single-page application**:
-
-![](images/add%20singlepage%20app.png)
-
-vi. Add a new entry to **Redirect URIs**: Enter `https://%appDomain%/auth-end.html?clientId=%appClientId%` for the URL e.g. `https://kudosdashboard.azurewebsites.net/auth-end.html?clientId=d33c9dfd-a027-4914-8879-3a8d8cb902c6`, where %appDomain% is the URL for the Kudos Dashboard App Service and the %appClientId% the clientid of the Kudos Dashboard application
-
-![](images/configure%20single%20app.png)
-
-Click on Add URI for the Single-page application and add:
-
-https://rangerkudosgateway.azurewebsites.net/auth-end.html?clientId=CLIENTID_KUDOSDASHBOARD
-
-vii. Click **Configure** to commit your changes.
-
-viii. Click on Add URI to add the `https://%appDomain%/blank-auth-end.html` for the URL e.g. `https://kudosdashboard.azurewebsites.net/blank-auth-end.html`.
-    
-![](images/save%20auth.png)
-    
-ix. Click **Save** to commit your changes.
+iv. Click **Save** to commit your changes.
     
 3. Back under Manage, click on **Expose an API**.
     
@@ -190,7 +161,7 @@ i. Click on the Set link next to Application ID URI:
         
 ![](images/expose%20api%20set.png)
         
-ii. Change the value to **api://%appDomain%/appclientid** e.g. **api://kudosdashboard.azurewebsites.net/d33c9dfd-a027-4914-8879-3a8d8cb902c6**.
+ii. Change the value to **api://%appDomain%/appclientid** e.g. **api://superkudosdashboard.azurewebsites.net/5497dd82-0b52-4ab0-b0d6-e96d35d46cba**.
       
   ![](images/expose%20api%20set%20save.png)
         
@@ -272,27 +243,170 @@ Navigate to the Kudos resource group that you have deployed the resources.
 
 ### Kudos
 
-1. Find the App Service that ends with the kudos sufix and click on it.
+1. Find the App Service that ends with the kudos suffix and click on it.
 
 2. Repeat the steps from 2-6 from the previous Gateway session.
 
 ### Graph
 
-1. Find the App Service that ends with the graph sufix and click on it.
+1. Find the App Service that ends with the graph suffix and click on it.
 
 2. Repeat the steps from 2-6 from the previous Gateway session.
 
-### Gamification
 
-1. Find the App Service that ends with the graph sufix and click on it.
+## Database
 
-2. Repeat the steps from 2-6 from the previous Gateway session.
+We need to create the SQL Server database.
 
-### Notification
+1. Navigate to your resource group and click on Create to add a new resource:
 
-1. Find the App Service that ends with the graph sufix and click on it.
+![](images/create%20resource.png)
 
-2. Repeat the steps from 2-6 from the previous Gateway session.
+2. Search fro "SQL Database" and select it from the results.
+
+![](images/add%20database.png)
+
+3. In the “SQL Database” page, click the “Create” button.
+
+![](images/create%20database.png)
+
+
+4. In the “Basics” tab of the “Create SQL Database” page, select your subscription and the resource group where you want to create the new database.
+
+5. Enter a unique name for the new database.
+
+6. Configure the server settings by creating a new one.
+
+
+![](images/create%20new%20server.png)
+
+7. Enter a unique name for the new server in the “Server name” field.
+
+8. Choose the location for the new server by selecting a region from the “Location” dropdown list.
+
+9. Keep the “SQL Authentication” method set to “Use Azure Active Directory only authentication”.
+
+10. Click on the “Set admin” button and choose one user available in your environment from the list of users.
+
+11. Click the “Select” button to save the new server settings.
+
+After completing these steps, the new SQL Database server will be created with the specified name, location, and authentication method.
+
+12. Click on the “Review + create” button to review your settings. Then, click on the “Create” button to create the new database. The deployment process will start, and after it is complete, the new Azure SQL Database will be added to the selected resource group.
+
+![](images/create%20new%20server.png)
+
+## Provide access to the App Services to Database
+
+To provide access to the App Services to a Database, you can follow these steps:
+
+1. In the SQL Server, click on **Access Control (IAM)** and then click on **Add role assignment**.
+2. Click on the **Privileged administrator roles** tab, select **Contributor** and click on **Next**.
+
+![](images/select%20db%20role.png)
+
+3. Select **Managed Identity** and then click on **Select members**.
+4. In the **Managed identity** combo, click on **App Service**.
+5. In the **Select** combo, select the 3 app services: **Graph** and **Kudos**.
+
+![](images/select%20db%20members.png)
+
+6. Click on **Select** and then on **Review + assign**.
+
+This will provide the selected App Services with access to the Database.
+
+## Set the SQL Database Connection String
+
+To set the SQL Database Connection String, you can follow these steps:
+
+1. Navigate to **SQL databases** and click on the database.
+
+2. Click on **Connection strings** and copy the value of the first session **ADO.NET (Microsoft Entra passwordless authentication)**.
+
+3. Navigate to the **msgraph App Service** (in your case, **superkudosmsgraph**) and click on **Configuration**.
+
+4. In the **Application session** tab, search for the setting **ConnectionStrings__AZURE_SQL_CONNECTIONSTRING** and click on it.
+
+5. In the **Value** field, add the connection string value that was copied.
+
+![](images/connectionstring.png)
+
+This will set the SQL Database Connection String for the msgraph App Service. 
+
+🔁 Repeat those steps for the App Services Kudos.
+
+## Create the users for the App Services in the database
+
+To create a user in the database for the user of each app service, you can follow these steps:
+
+1. Click on **Networking** and then click on **Selected networks** from public network access.
+2. In the **Firewall rules** session, click on **Add your client IPv4 address** and then click on **Save**.
+3. Navigate to **SQL databases** and click on the database.
+4. Click on **Query Editor (preview)** and access the database through your admin user.
+
+![](images/public%20db%20firewall.png)
+
+5. Run the following command to create the user for the MS Graph App Service and to grant its access. Replace the superkudosmsgraph by the user for your app service:
+
+```sql
+create user superkudosmsgraph from EXTERNAL PROVIDER
+
+ALTER ROLE db_datareader ADD MEMBER superkudosmsgraph;
+ALTER ROLE db_datawriter ADD MEMBER superkudosmsgraph;
+ALTER ROLE db_ddladmin ADD MEMBER superkudosmsgraph;
+```
+
+🔁 Repeat those steps for the App Service Kudos.
+
+## Add the Bagdes Rewards Rule
+
+To add the badges reward based on the number of kudos sent, execute the following SQL commands:
+
+```sql
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('First Kudos Sent', '1kudossent.png', 'send_kudos', 1, 9)
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('10 Kudos sent', '1kudossent.png', 'send_kudos', 10, 49)
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('50 kudos sent', '10kudossent.png', 'send_kudos', 50, 99)
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('100 kudos sent', '100kudossent.png', 'send_kudos', 100, null)
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('10 kudos sent', '10kudosreceived.png', 'received_kudos', 10, 49)
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('50 kudos sent', '50kudosreceived.png', 'received_kudos', 50, 99)
+INSERT INTO BadgeRules ([Description], ImageName, ActionType, Initial, Final) VALUES ('100 kudos sent', '100kudosreceived.png', 'received_kudos', 100, null)
+```
+
+## Updload the icons for the badges rules
+
+1. Navigate to the storage account that finishes with storage, in my case, superkudosstorage.
+
+2. Click on Containers and then on ** + Container**.
+
+3. Name it **images** and click **create**.
+
+![](images/add%20images%20container.png)
+
+4. Click on the images container.
+
+![](images/image%20container.png)
+
+5. Click on Upload, select the images from the Badges folder and click on Upload.
+
+![](images/upload%20images.png)
+
+## Update the Syper Kudos Storage Account Connection String
+
+1. Navigate to the storage account that ends with storage, in my case, superkudosstorage.
+
+2. Click on Access Keys.
+
+3. Copy the Connection String.
+
+![](images/storage%20account%20connection%20string.png)
+
+4. Navigate to the App Service Super Kudos Dashboard.
+
+5. Click on **Configurations**.
+
+6. Click on the **Storage_ConnectionString** and paste the connection string value that you copied.
+
+7. Click **Ok** and then **Save**.
 
 ## Create the Teams app packages
 
@@ -308,7 +422,7 @@ Make sure you have cloned the app repository locally.
 
 2. Open the manifest.json file and change the `<<kudosDashboardAppDomain>>` placeholder to be the `%appDomain%` of the kudos dashboard app service value e.g. "`kudosdashboard.azurewebsites.net`".
 
-3. Change the `<<kudosDashboardClientId>>` placeholder to be the `%appClientId%` value - this is your Kudos Dashboard AD application's ID created in the first step, e.g. **d9446edc-6c52-4c38-968c-443a2c12535e**.
+3. Change the `<<kudosDashboardClientId>>` placeholder to be the `%appClientId%` value - this is your Kudos Dashboard AD application's ID created in the first step, e.g. **5497dd82-0b52-4ab0-b0d6-e96d35d46cba**.
 
 4. Save the `manifest.json`.
 
@@ -332,11 +446,11 @@ Follows my sample:
         "outline": "outline.png"
     },
     "name": {
-      "short": "Kudos Dashboard",
+      "short": "Super Kudos",
       "full": "Allows employees to recognize and appreciate each other's efforts in the workplace."
     },
     "description": {
-        "short": "Kudos Dashboard",
+        "short": "Super Kudos",
         "full": "Allows employees to recognize and appreciate each other's efforts in the workplace."
     },
     "accentColor": "#FFFFFF",
@@ -344,7 +458,7 @@ Follows my sample:
     "composeExtensions": [],
     "configurableTabs": [
         {
-            "configurationUrl": "https://kudosdashboard.azurewebsites.net/config",
+            "configurationUrl": "https://superkudosdashboard.azurewebsites.net/config",
             "canUpdateConfiguration": true,
             "scopes": [
                 "team",
@@ -356,8 +470,8 @@ Follows my sample:
         {
             "entityId": "index",
             "name": "Personal Tab",
-            "contentUrl": "https://kudosdashboard.azurewebsites.net/tab",
-            "websiteUrl": "https://kudosdashboard.azurewebsites.net/tab",
+            "contentUrl": "https://superkudosdashboard.azurewebsites.net/tab",
+            "websiteUrl": "https://superkudosdashboard.azurewebsites.net/tab",
             "scopes": [
                 "personal"
             ]
@@ -368,11 +482,11 @@ Follows my sample:
         "messageTeamMembers"
     ],
     "validDomains": [
-        "https://kudosdashboard.azurewebsites.net"
+        "https://superkudosdashboard.azurewebsites.net"
     ],
     "webApplicationInfo": {
-        "id": "d33c9dfd-a027-4914-8879-3a8d8cb902c6",
-        "resource": "api://kudosdashboard.azurewebsites.net/d33c9dfd-a027-4914-8879-3a8d8cb902c6"
+        "id": "5497dd82-0b52-4ab0-b0d6-e96d35d46cba",
+        "resource": "api://superkudosdashboard.azurewebsites.net/5497dd82-0b52-4ab0-b0d6-e96d35d46cba"
     }
 }
 ```
