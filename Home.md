@@ -555,6 +555,12 @@ GRANT EXECUTE ON OBJECT::dbo.SP_GETTOPCONTRIBUTORS TO superkudoskudos;
 
 ```
 
+I need to fix it, but for now, let's remove the following foreign key:
+
+```sql
+alter table AdminUsers drop constraint FK_AdminUsers_UserProfiles_UserProfileId
+```
+
 
 ## Create the Teams app packages
 
