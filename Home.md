@@ -559,6 +559,8 @@ I need to fix it, but for now, let's remove the following foreign key:
 
 ```sql
 alter table AdminUsers drop constraint FK_AdminUsers_UserProfiles_UserProfileId
+alter table [dbo].[Kudos] drop constraint FK_Kudos_UserProfiles_FromPersonId
+alter table [dbo].[KudosReceiver] drop constraint FK_KudosReceiver_UserProfiles_ToPersonId
 ```
 
 
